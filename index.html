@@ -65,25 +65,29 @@
     .gold-glow { box-shadow: 0 0 22px rgba(212, 175, 55, 0.22), inset 0 0 12px rgba(212, 175, 55, 0.06); }
     .gold-text-glow { text-shadow: 0 0 14px rgba(212, 175, 55, 0.45); }
     .luxury-card {
-      background: linear-gradient(145deg, rgba(17, 17, 22, 0.72) 0%, rgba(9, 9, 11, 0.8) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.6);
+      background: linear-gradient(145deg, rgba(17, 17, 22, 0.74) 0%, rgba(9, 9, 11, 0.84) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.62);
       box-shadow: 0 0 30px rgba(212, 175, 55, 0.16);
     }
     .card-bg-img {
       position: absolute;
-      inset: -16px;
-      width: calc(100% + 32px);
-      height: calc(100% + 32px);
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      filter: blur(8px) brightness(0.56);
-      opacity: 0.65;
+      object-position: center 42%;
+      transform: scale(1.04);
+      filter: blur(6px) brightness(0.62) contrast(1.06);
+      opacity: 0.7;
       z-index: 0;
       pointer-events: none;
     }
     .card-bg-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(145deg, rgba(10, 10, 12, 0.48) 0%, rgba(9, 9, 11, 0.66) 100%);
+      background:
+        linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.36) 50%, rgba(9, 9, 11, 0.78) 100%),
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.07) 0%, rgba(7, 7, 9, 0.58) 88%);
       z-index: 0;
       pointer-events: none;
     }
@@ -91,14 +95,41 @@
       position: relative;
       z-index: 1;
     }
+    .card-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .card-brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .trip-type-badge {
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.58);
+      border: 1px solid rgba(245, 208, 97, 0.58);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
     .brand-badge {
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 9999px;
       object-fit: cover;
-      border: 2px solid rgba(245, 208, 97, 0.9);
+      border: 2px solid rgba(245, 208, 97, 0.92);
       box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
-      background: rgba(9, 9, 11, 0.75);
+      background: rgba(9, 9, 11, 0.8);
       flex-shrink: 0;
     }
     .capturing .luxury-card,
@@ -205,17 +236,15 @@
             <img src="./bg.jpg" alt="" class="card-bg-img" crossorigin="anonymous" />
             <div class="card-bg-overlay"></div>
             <div class="card-content-layer">
-              <div class="flex items-center justify-between gap-3 border-b border-gold-500/35 pb-4 mb-5">
-                <div class="flex items-center gap-3">
+              <div class="card-header-bar">
+                <div class="card-brand-box">
                   <img src="./badge.jpg" alt="بادج الفراعنة" class="brand-badge" crossorigin="anonymous" />
-                  <div>
-                    <h3 class="text-xl font-black text-gold-400 gold-text-glow">الفراعنة ليموزين</h3>
-                    <p class="text-[11px] text-zinc-200 mt-0.5">EL FARAANA LIMOUSINE • بطاقة تفاصيل الرحلة</p>
+                  <div class="min-w-0">
+                    <h3 class="text-xl font-black text-gold-400 gold-text-glow whitespace-nowrap">الفراعنة ليموزين</h3>
+                    <p class="text-[11px] text-zinc-200 mt-0.5 whitespace-nowrap">EL FARAANA LIMOUSINE • بطاقة تفاصيل الرحلة</p>
                   </div>
                 </div>
-                <div class="px-3 py-1 rounded-full bg-black/50 border border-gold-400/55 text-gold-300 text-xs font-bold shrink-0" id="prevTripType">
-                  مشوار / رحلة عادية
-                </div>
+                <div class="trip-type-badge" id="prevTripType">مشوار / رحلة عادية</div>
               </div>
 
               <div class="space-y-3 text-sm">
@@ -226,17 +255,17 @@
                   </div>
                   <div>
                     <span class="block text-[11px] text-gold-300/90 mb-0.5">رقم تليفون العميل</span>
-                    <span class="font-bold text-white tracking-wider" dir="ltr" id="prevClientPhone">—</span>
+                    <span class="font-bold text-white tracking-wider inline-block" dir="ltr" id="prevClientPhone">—</span>
                   </div>
                 </div>
 
                 <div class="bg-black/45 border border-white/15 rounded-xl p-3.5 space-y-2.5">
                   <div class="flex items-start gap-2.5">
-                    <span class="text-gold-400 font-bold text-xs mt-0.5">من:</span>
+                    <span class="text-gold-400 font-bold text-xs mt-0.5 shrink-0">من:</span>
                     <span class="font-semibold text-zinc-100" id="prevPickup">—</span>
                   </div>
                   <div class="border-t border-white/15 pt-2.5 flex items-start gap-2.5">
-                    <span class="text-emerald-400 font-bold text-xs mt-0.5">إلى:</span>
+                    <span class="text-emerald-400 font-bold text-xs mt-0.5 shrink-0">إلى:</span>
                     <span class="font-semibold text-zinc-100" id="prevDropoff">—</span>
                   </div>
                 </div>
@@ -327,17 +356,15 @@
             <img src="./bg.jpg" alt="" class="card-bg-img" crossorigin="anonymous" />
             <div class="card-bg-overlay"></div>
             <div class="card-content-layer">
-              <div class="flex items-center justify-between gap-3 border-b border-gold-500/35 pb-4 mb-5">
-                <div class="flex items-center gap-3">
+              <div class="card-header-bar">
+                <div class="card-brand-box">
                   <img src="./badge.jpg" alt="بادج الفراعنة" class="brand-badge" crossorigin="anonymous" />
-                  <div>
-                    <h3 class="text-xl font-black text-gold-400 gold-text-glow">الفراعنة ليموزين</h3>
-                    <p class="text-[11px] text-zinc-200 mt-0.5">بيانات الكابتن والسيارة المخصصة لرحلتك</p>
+                  <div class="min-w-0">
+                    <h3 class="text-xl font-black text-gold-400 gold-text-glow whitespace-nowrap">الفراعنة ليموزين</h3>
+                    <p class="text-[11px] text-zinc-200 mt-0.5 whitespace-nowrap">بيانات الكابتن والسيارة المخصصة لرحلتك</p>
                   </div>
                 </div>
-                <div class="px-3 py-1 rounded-full bg-black/50 border border-gold-400/55 text-gold-300 text-xs font-bold shrink-0">
-                  معلومات الكابتن
-                </div>
+                <div class="trip-type-badge">معلومات الكابتن</div>
               </div>
 
               <div class="grid grid-cols-2 gap-3 bg-black/45 border border-white/15 rounded-xl p-3.5 mb-4 text-sm">
@@ -347,7 +374,7 @@
                 </div>
                 <div>
                   <span class="block text-[11px] text-gold-300/90 mb-0.5">رقم التليفون</span>
-                  <span class="font-bold text-white tracking-wider" dir="ltr" id="prevDriverPhone">—</span>
+                  <span class="font-bold text-white tracking-wider inline-block" dir="ltr" id="prevDriverPhone">—</span>
                 </div>
               </div>
 
@@ -404,7 +431,7 @@
   </main>
 
   <script>
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
@@ -488,10 +515,26 @@
       }
     }
 
+    async function imageToDataUrl(src) {
+      try {
+        const res = await fetch(src, { cache: 'no-store' });
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        return await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(blob);
+        });
+      } catch {
+        return null;
+      }
+    }
+
     async function waitForImages(container) {
       const imgs = Array.from(container.querySelectorAll('img'));
       await Promise.all(imgs.map((img) => {
-        if (img.complete) return Promise.resolve();
+        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
         return new Promise((res) => {
           img.addEventListener('load', res, { once: true });
           img.addEventListener('error', res, { once: true });
@@ -504,6 +547,10 @@
       if (!el) throw new Error('العنصر غير موجود');
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
       await waitForImages(el);
+
+      const badgeData = await imageToDataUrl('./badge.jpg');
+      const bgData = await imageToDataUrl('./bg.jpg');
+
       el.classList.add('capturing');
       try {
         return await html2canvas(el, {
@@ -511,7 +558,23 @@
           backgroundColor: '#09090b',
           useCORS: true,
           allowTaint: true,
-          logging: false
+          logging: false,
+          onclone: (doc) => {
+            const cloned = doc.getElementById(elementId);
+            if (!cloned) return;
+            cloned.style.width = '720px';
+            cloned.style.maxWidth = '720px';
+            const headerBar = cloned.querySelector('.card-header-bar');
+            if (headerBar) {
+              headerBar.style.flexWrap = 'nowrap';
+            }
+            if (bgData) {
+              cloned.querySelectorAll('.card-bg-img').forEach(img => { img.src = bgData; });
+            }
+            if (badgeData) {
+              cloned.querySelectorAll('.brand-badge').forEach(img => { img.src = badgeData; });
+            }
+          }
         });
       } finally {
         el.classList.remove('capturing');
