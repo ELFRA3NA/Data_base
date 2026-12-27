@@ -64,25 +64,30 @@
     .gold-glow { box-shadow: 0 0 22px rgba(212, 175, 55, 0.22), inset 0 0 12px rgba(212, 175, 55, 0.06); }
     .gold-text-glow { text-shadow: 0 0 14px rgba(212, 175, 55, 0.45); }
     .luxury-card {
-      background: linear-gradient(145deg, rgba(17, 17, 22, 0.74) 0%, rgba(9, 9, 11, 0.82) 100%);
+      background: linear-gradient(145deg, rgba(17, 17, 22, 0.78) 0%, rgba(9, 9, 11, 0.86) 100%);
       border: 1px solid rgba(212, 175, 55, 0.62);
       box-shadow: 0 0 30px rgba(212, 175, 55, 0.16);
     }
+    /* خلفية الكارت: إظهار الهرم والعربية كاملة مع دمج ناعم */
     .card-bg-img {
       position: absolute;
-      inset: -16px;
-      width: calc(100% + 32px);
-      height: calc(100% + 32px);
-      object-fit: cover;
-      filter: blur(8px) brightness(0.58);
-      opacity: 0.65;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center 45%;
+      transform: scale(1.12);
+      filter: blur(6px) brightness(0.66) contrast(1.08);
+      opacity: 0.72;
       z-index: 0;
       pointer-events: none;
     }
     .card-bg-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(145deg, rgba(10, 10, 12, 0.48) 0%, rgba(9, 9, 11, 0.66) 100%);
+      background:
+        linear-gradient(180deg, rgba(9, 9, 11, 0.78) 0%, rgba(9, 9, 11, 0.34) 48%, rgba(9, 9, 11, 0.82) 100%),
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, rgba(7, 7, 9, 0.62) 85%);
       z-index: 0;
       pointer-events: none;
     }
@@ -90,40 +95,14 @@
       position: relative;
       z-index: 1;
     }
-    .card-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-    }
-    .card-brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
     .brand-badge {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 9999px;
       object-fit: cover;
-      border: 2px solid rgba(245, 208, 97, 0.92);
+      border: 2px solid rgba(245, 208, 97, 0.9);
       box-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
-      background: rgba(9, 9, 11, 0.8);
-      flex-shrink: 0;
-    }
-    .card-pill {
-      padding: 6px 14px;
-      border-radius: 9999px;
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(245, 208, 97, 0.55);
-      color: #fde68a;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
+      background: rgba(9, 9, 11, 0.75);
       flex-shrink: 0;
     }
     .capturing .luxury-card,
@@ -132,7 +111,7 @@
       backdrop-filter: none !important;
     }
     .egypt-plate {
-      background: linear-gradient(180deg, rgba(248, 250, 252, 0.97) 0%, rgba(226, 232, 240, 0.97) 100%);
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.96) 0%, rgba(226, 232, 240, 0.96) 100%);
       border: 2.5px solid #1e293b;
     }
     .egypt-plate-header { background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%); }
@@ -159,15 +138,15 @@
       <div class="flex items-center gap-3">
         <img src="./badge.jpg" alt="بادج الفراعنة ليموزين" class="brand-badge" />
         <div>
-          <h1 class="text-2xl font-black text-gold-400 gold-text-glow tracking-wide whitespace-nowrap">الفراعنة ليموزين</h1>
+          <h1 class="text-2xl font-black text-gold-400 gold-text-glow tracking-wide">الفراعنة ليموزين</h1>
           <p class="text-xs text-zinc-300">نظام إصدار وإرسال بطاقات الرحلات (للعميل والكابتن)</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button id="installAppBtn" onclick="installPWA()" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-gradient-to-r from-gold-500 to-gold-600 text-black hover:from-gold-400 hover:to-gold-500 transition shadow-lg whitespace-nowrap">
+        <button id="installAppBtn" onclick="installPWA()" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-gradient-to-r from-gold-500 to-gold-600 text-black hover:from-gold-400 hover:to-gold-500 transition shadow-lg">
           📲 تثبيت التطبيق
         </button>
-        <button onclick="clearAllData()" class="px-4 py-2 rounded-lg text-xs font-bold border border-red-500/40 bg-red-950/40 text-red-300 hover:bg-red-500/20 transition whitespace-nowrap">
+        <button onclick="clearAllData()" class="px-4 py-2 rounded-lg text-xs font-bold border border-red-500/40 bg-red-950/40 text-red-300 hover:bg-red-500/20 transition">
           مسح البيانات
         </button>
       </div>
@@ -230,60 +209,62 @@
             <img src="./bg.jpg" alt="" class="card-bg-img" />
             <div class="card-bg-overlay"></div>
             <div class="card-content-layer">
-              <div class="card-header-row">
-                <div class="card-brand-group">
+              <div class="flex items-center justify-between gap-3 border-b border-gold-500/35 pb-4 mb-5">
+                <div class="flex items-center gap-3 min-w-0">
                   <img src="./badge.jpg" alt="بادج الفراعنة" class="brand-badge" />
                   <div class="min-w-0">
                     <h3 class="text-xl font-black text-gold-400 gold-text-glow whitespace-nowrap">الفراعنة ليموزين</h3>
-                    <p class="text-[11px] text-zinc-200 mt-0.5 whitespace-nowrap">بطاقة تفاصيل الرحلة • VIP</p>
+                    <p class="text-[11px] text-zinc-200 mt-0.5 whitespace-nowrap">EL FARAANA LIMOUSINE • بطاقة تفاصيل الرحلة</p>
                   </div>
                 </div>
-                <div class="card-pill" id="prevTripType">مشوار / رحلة عادية</div>
+                <div class="px-3 py-1 rounded-full bg-black/55 border border-gold-400/55 text-gold-300 text-xs font-bold shrink-0 whitespace-nowrap" id="prevTripType">
+                  مشوار / رحلة عادية
+                </div>
               </div>
 
               <div class="space-y-3 text-sm">
                 <div class="grid grid-cols-2 gap-3 bg-black/45 border border-white/15 rounded-xl p-3.5">
                   <div>
                     <span class="block text-[11px] text-gold-300/90 mb-0.5">اسم العميل</span>
-                    <span class="font-bold text-white break-words" id="prevClientName">—</span>
+                    <span class="font-bold text-white" id="prevClientName">—</span>
                   </div>
                   <div>
                     <span class="block text-[11px] text-gold-300/90 mb-0.5">رقم تليفون العميل</span>
-                    <span class="font-bold text-white tracking-wider inline-block" dir="ltr" id="prevClientPhone">—</span>
+                    <span class="font-bold text-white tracking-wider" dir="ltr" id="prevClientPhone">—</span>
                   </div>
                 </div>
 
                 <div class="bg-black/45 border border-white/15 rounded-xl p-3.5 space-y-2.5">
                   <div class="flex items-start gap-2.5">
                     <span class="text-gold-400 font-bold text-xs mt-0.5 shrink-0">من:</span>
-                    <span class="font-semibold text-zinc-100 break-words" id="prevPickup">—</span>
+                    <span class="font-semibold text-zinc-100" id="prevPickup">—</span>
                   </div>
                   <div class="border-t border-white/15 pt-2.5 flex items-start gap-2.5">
                     <span class="text-emerald-400 font-bold text-xs mt-0.5 shrink-0">إلى:</span>
-                    <span class="font-semibold text-zinc-100 break-words" id="prevDropoff">—</span>
+                    <span class="font-semibold text-zinc-100" id="prevDropoff">—</span>
                   </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                   <div class="bg-black/45 border border-white/15 rounded-xl p-3">
                     <span class="block text-[11px] text-gold-300/90 mb-0.5">الوقت</span>
-                    <span class="font-bold text-white break-words" id="prevTripTime">—</span>
+                    <span class="font-bold text-white" id="prevTripTime">—</span>
                   </div>
                   <div class="bg-black/45 border border-white/15 rounded-xl p-3">
                     <span class="block text-[11px] text-gold-300/90 mb-0.5">السعر</span>
-                    <span class="font-bold text-gold-400 break-words" id="prevTripPrice">—</span>
+                    <span class="font-bold text-gold-400" id="prevTripPrice">—</span>
                   </div>
                 </div>
 
                 <div class="bg-black/50 border border-gold-500/35 rounded-xl p-3">
                   <span class="block text-[11px] text-gold-300 mb-0.5">ملاحظات</span>
-                  <span class="text-xs text-zinc-100 break-words" id="prevTripNotes">لا توجد ملاحظات</span>
+                  <span class="text-xs text-zinc-100" id="prevTripNotes">لا توجد ملاحظات</span>
                 </div>
               </div>
 
               <div class="mt-5 pt-3 border-t border-gold-500/25 flex items-center justify-between text-[11px] text-zinc-200">
                 <span>نتمنى لكم رحلة آمنة وممتعة</span>
-                <span class="text-gold-400 font-bold">EL FARAANA</span>
+                <span class="text-gold-400 font-bold">VIP SERVICE</span>
               </div>
             </div>
           </div>
@@ -350,40 +331,42 @@
             <img src="./bg.jpg" alt="" class="card-bg-img" />
             <div class="card-bg-overlay"></div>
             <div class="card-content-layer">
-              <div class="card-header-row">
-                <div class="card-brand-group">
+              <div class="flex items-center justify-between gap-3 border-b border-gold-500/35 pb-4 mb-5">
+                <div class="flex items-center gap-3 min-w-0">
                   <img src="./badge.jpg" alt="بادج الفراعنة" class="brand-badge" />
                   <div class="min-w-0">
                     <h3 class="text-xl font-black text-gold-400 gold-text-glow whitespace-nowrap">الفراعنة ليموزين</h3>
-                    <p class="text-[11px] text-zinc-200 mt-0.5 whitespace-nowrap">بيانات الكابتن والسيارة</p>
+                    <p class="text-[11px] text-zinc-200 mt-0.5 whitespace-nowrap">بيانات الكابتن والسيارة المخصصة لرحلتك</p>
                   </div>
                 </div>
-                <div class="card-pill">معلومات الكابتن</div>
+                <div class="px-3 py-1 rounded-full bg-black/55 border border-gold-400/55 text-gold-300 text-xs font-bold shrink-0 whitespace-nowrap">
+                  معلومات الكابتن
+                </div>
               </div>
 
               <div class="grid grid-cols-2 gap-3 bg-black/45 border border-white/15 rounded-xl p-3.5 mb-4 text-sm">
                 <div>
                   <span class="block text-[11px] text-gold-300/90 mb-0.5">اسم الكابتن</span>
-                  <span class="font-bold text-white break-words" id="prevDriverName">—</span>
+                  <span class="font-bold text-white" id="prevDriverName">—</span>
                 </div>
                 <div>
                   <span class="block text-[11px] text-gold-300/90 mb-0.5">رقم التليفون</span>
-                  <span class="font-bold text-white tracking-wider inline-block" dir="ltr" id="prevDriverPhone">—</span>
+                  <span class="font-bold text-white tracking-wider" dir="ltr" id="prevDriverPhone">—</span>
                 </div>
               </div>
 
               <div class="grid grid-cols-3 gap-2.5 mb-5 text-sm">
                 <div class="bg-black/45 border border-white/15 rounded-xl p-3 text-center">
                   <span class="block text-[11px] text-gold-300/90 mb-0.5">السيارة</span>
-                  <span class="font-bold text-white text-xs break-words" id="prevCarModel">—</span>
+                  <span class="font-bold text-white text-xs" id="prevCarModel">—</span>
                 </div>
                 <div class="bg-black/45 border border-white/15 rounded-xl p-3 text-center">
                   <span class="block text-[11px] text-gold-300/90 mb-0.5">اللون</span>
-                  <span class="font-bold text-white text-xs break-words" id="prevCarColor">—</span>
+                  <span class="font-bold text-white text-xs" id="prevCarColor">—</span>
                 </div>
                 <div class="bg-black/45 border border-white/15 rounded-xl p-3 text-center">
                   <span class="block text-[11px] text-gold-300/90 mb-0.5">الركاب</span>
-                  <span class="font-bold text-white text-xs break-words" id="prevPassengers">—</span>
+                  <span class="font-bold text-white text-xs" id="prevPassengers">—</span>
                 </div>
               </div>
 
