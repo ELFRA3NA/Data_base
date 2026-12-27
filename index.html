@@ -40,6 +40,7 @@
       position: relative;
       overflow-x: hidden;
     }
+    /* خلفية الموقع الشفافة بالبلور */
     .bg-photo-layer {
       position: fixed;
       inset: -24px;
@@ -106,7 +107,7 @@
       backdrop-filter: none !important;
     }
     .egypt-plate {
-      background: linear-gradient(180deg, rgba(248, 250, 252, 0.96) 0%, rgba(226, 232, 240, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.95) 0%, rgba(226, 232, 240, 0.95) 100%);
       border: 2.5px solid #1e293b;
     }
     .egypt-plate-header { background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%); }
@@ -201,12 +202,12 @@
 
         <div class="lg:col-span-6 space-y-4">
           <div id="tripCardCapture" class="luxury-card rounded-2xl p-6 relative overflow-hidden">
-            <img src="./bg.jpg" alt="" class="card-bg-img" />
+            <img src="./bg.jpg" alt="" class="card-bg-img" crossorigin="anonymous" />
             <div class="card-bg-overlay"></div>
             <div class="card-content-layer">
               <div class="flex items-center justify-between gap-3 border-b border-gold-500/35 pb-4 mb-5">
                 <div class="flex items-center gap-3">
-                  <img src="./badge.jpg" alt="بادج الفراعنة" class="brand-badge" />
+                  <img src="./badge.jpg" alt="بادج الفراعنة" class="brand-badge" crossorigin="anonymous" />
                   <div>
                     <h3 class="text-xl font-black text-gold-400 gold-text-glow">الفراعنة ليموزين</h3>
                     <p class="text-[11px] text-zinc-200 mt-0.5">EL FARAANA LIMOUSINE • بطاقة تفاصيل الرحلة</p>
@@ -323,12 +324,12 @@
 
         <div class="lg:col-span-6 space-y-4">
           <div id="driverCardCapture" class="luxury-card rounded-2xl p-6 relative overflow-hidden">
-            <img src="./bg.jpg" alt="" class="card-bg-img" />
+            <img src="./bg.jpg" alt="" class="card-bg-img" crossorigin="anonymous" />
             <div class="card-bg-overlay"></div>
             <div class="card-content-layer">
               <div class="flex items-center justify-between gap-3 border-b border-gold-500/35 pb-4 mb-5">
                 <div class="flex items-center gap-3">
-                  <img src="./badge.jpg" alt="بادج الفراعنة" class="brand-badge" />
+                  <img src="./badge.jpg" alt="بادج الفراعنة" class="brand-badge" crossorigin="anonymous" />
                   <div>
                     <h3 class="text-xl font-black text-gold-400 gold-text-glow">الفراعنة ليموزين</h3>
                     <p class="text-[11px] text-zinc-200 mt-0.5">بيانات الكابتن والسيارة المخصصة لرحلتك</p>
@@ -403,7 +404,7 @@
   </main>
 
   <script>
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
@@ -487,26 +488,10 @@
       }
     }
 
-    async function imageToDataUrl(src) {
-      try {
-        const res = await fetch(src, { cache: 'no-store' });
-        if (!res.ok) return null;
-        const blob = await res.blob();
-        return await new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = () => resolve(null);
-          reader.readAsDataURL(blob);
-        });
-      } catch {
-        return null;
-      }
-    }
-
     async function waitForImages(container) {
       const imgs = Array.from(container.querySelectorAll('img'));
       await Promise.all(imgs.map((img) => {
-        if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+        if (img.complete) return Promise.resolve();
         return new Promise((res) => {
           img.addEventListener('load', res, { once: true });
           img.addEventListener('error', res, { once: true });
@@ -519,10 +504,6 @@
       if (!el) throw new Error('العنصر غير موجود');
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
       await waitForImages(el);
-
-      const badgeData = await imageToDataUrl('./badge.jpg');
-      const bgData = await imageToDataUrl('./bg.jpg');
-
       el.classList.add('capturing');
       try {
         return await html2canvas(el, {
@@ -530,17 +511,7 @@
           backgroundColor: '#09090b',
           useCORS: true,
           allowTaint: true,
-          logging: false,
-          onclone: (doc) => {
-            const cloned = doc.getElementById(elementId);
-            if (!cloned) return;
-            if (bgData) {
-              cloned.querySelectorAll('.card-bg-img').forEach(img => { img.src = bgData; });
-            }
-            if (badgeData) {
-              cloned.querySelectorAll('.brand-badge').forEach(img => { img.src = badgeData; });
-            }
-          }
+          logging: false
         });
       } finally {
         el.classList.remove('capturing');
